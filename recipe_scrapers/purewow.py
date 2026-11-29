@@ -47,8 +47,20 @@ class PureWow(AbstractScraper):
         return "\n".join(
             re.sub(r"^\d+\.\s*", "", normalize_string(instruction.get_text()))
             for instruction in self.soup.select(".recipe-direction")
-            if instruction.get_text(strip=True)
+            if instruction.get_text(strip=True) and not self._is_note(instruction)
         )
+
+    def notes(self):
+        # Some pages end the directions with a "Note: ..." tip, which isn't a step
+        return [
+            normalize_string(note.get_text()).removeprefix("Note:").strip()
+            for note in self.soup.select(".recipe-direction")
+            if self._is_note(note)
+        ]
+
+    @staticmethod
+    def _is_note(element):
+        return element.get_text(strip=True).startswith("Note:")
 
     def description(self):
         return self.opengraph.description()
