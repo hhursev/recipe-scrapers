@@ -48,60 +48,116 @@ class ThirtySeconds(AbstractScraper):
 
     def author(self):
         author = self._article().get("author")
+
         if isinstance(author, list):
             author = author[0] if author else None
         if isinstance(author, dict):
-            return author.get("name")
-        return author
+            author = author.get("name")
+        if author:
+            return normalize_string(author)
+
+        author = self.soup.select_one(".profile-byline .user-name")
+        return normalize_string(author.get_text()) if author else "30Seconds Food"
 
     def title(self):
         article = self._article()
-        return normalize_string(article.get("name") or article.get("headline") or "")
+        title = article.get("headline") or article.get("name")
+        if title:
+            return normalize_string(title)
+
+        title = self.soup.select_one("h1.tip-title")
+        if title:
+            small = title.find("small")
+            text = title.get_text()
+            if small:
+                text = text.replace(small.get_text(), "")
+            return normalize_string(text)
+
+        return ""
 
     def site_name(self):
         return self.opengraph.site_name()
 
     def image(self):
         image = self._article().get("image")
+
         if isinstance(image, list):
             image = image[0] if image else None
         if isinstance(image, dict):
             image = image.get("url")
-        return image or self.opengraph.image()
+        if image:
+            return image
+
+        image = self.soup.select_one("figure.tip-img img[src]")
+        return image["src"] if image else self.opengraph.image()
 
     def total_time(self):
-        match = re.search(r"Total Time:\s*([^<\n]+)", self.page_data, re.I)
-        return get_minutes(match.group(1)) if match else 0
+        content = self.soup.select_one("div.print-content")
+        if content:
+            match = re.search(
+                r"Total Time:\s*([^\n]+)",
+                content.get_text("\n"),
+                re.I,
+            )
+            if match:
+                return get_minutes(match.group(1))
+
+        return 0
 
     def yields(self):
-        match = re.search(r"Servings:\s*([0-9]+)", self.page_data, re.I)
-        return get_yields(f"{match.group(1)} servings") if match else None
+        content = self.soup.select_one("div.print-content")
+        if content:
+            match = re.search(
+                r"Servings:\s*([^\n]+)",
+                content.get_text("\n"),
+                re.I,
+            )
+            if match:
+                return get_yields(match.group(1))
 
-    def _directions_ol(self):
-        return re.search(
-            r"(?:Here.{0,4}s how to make it|Directions|Instructions|Method|Steps)\b"
-            r".*?<ol>(.*?)</ol>",
-            self.page_data,
-            re.S | re.I,
-        )
+        return None
 
     def ingredients(self):
-        start = re.search(
-            r"<strong>\s*Ingredients\s*</strong>", self.page_data, re.I
-        ) or re.search(r"Servings:.*?</p>", self.page_data, re.S | re.I)
-        if not start:
+        content = self.soup.select_one("div.print-content")
+        if not content:
             return []
-        directions = self._directions_ol()
-        end = directions.start() if directions else len(self.page_data)
-        ordered = self.page_data.find("<ol", start.end())
-        if ordered != -1:
-            end = min(end, ordered)
-        items = re.findall(r"<li>(.*?)</li>", self.page_data[start.end() : end], re.S)
-        return [i for i in (normalize_string(item) for item in items) if i]
+
+        ingredients = []
+        started = False
+
+        for element in content.find_all(["p", "ul", "ol"], recursive=False):
+            text = normalize_string(element.get_text())
+
+            if element.name == "p":
+                if (
+                    text.lower().rstrip(":") == "ingredients"
+                    or "servings:" in text.lower()
+                ):
+                    started = True
+                elif started and "here's how" in text.lower():
+                    break
+
+            elif element.name == "ol" and started:
+                break
+
+            elif element.name == "ul" and started:
+                ingredients.extend(
+                    normalize_string(item.get_text()) for item in element.find_all("li")
+                )
+
+        return [ingredient for ingredient in ingredients if ingredient]
 
     def instructions(self):
-        directions = self._directions_ol()
+        content = self.soup.select_one("div.print-content")
+        if not content:
+            return ""
+
+        directions = content.find("ol")
         if not directions:
             return ""
-        items = re.findall(r"<li>(.*?)</li>", directions.group(1), re.S)
-        return "\n".join(i for i in (normalize_string(item) for item in items) if i)
+
+        return "\n".join(
+            normalize_string(item.get_text())
+            for item in directions.find_all("li")
+            if normalize_string(item.get_text())
+        )
