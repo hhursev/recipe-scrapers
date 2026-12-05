@@ -1,8 +1,10 @@
 {
   "author": "Andrew Zimmern",
   "canonical_url": "https://andrewzimmern.com/recipes/example-carrot-salad/",
+  "site_name": "Andrew Zimmern",
   "host": "andrewzimmern.com",
-  "image": "https://andrewzimmern.com/wp-content/uploads/example-carrot-salad.jpg",
+  "language": "en-US",
+  "title": "Weeknight Carrot Salad",
   "ingredients": [
     "4 carrots",
     "1 tablespoon lemon juice"
@@ -11,9 +13,7 @@
     "Slice the carrots.",
     "Toss with lemon juice and chill."
   ],
-  "language": "en-US",
-  "site_name": "Andrew Zimmern",
-  "title": "Weeknight Carrot Salad",
+  "yields": "4 servings",
   "total_time": 70,
-  "yields": "4 servings"
+  "image": "https://andrewzimmern.com/wp-content/uploads/example-carrot-salad.jpg"
 }
