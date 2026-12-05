@@ -73,6 +73,7 @@ from .ambitiouskitchen import AmbitiousKitchen
 from .ameessavorydish import AmeesSavoryDish
 from .americastestkitchen import AmericasTestKitchen
 from .amysnuritionkitchen import AmysNuritionKitchen
+from .andrewzimmern import AndrewZimmern
 from .andycooks import AndyCooks
 from .anitalianinmykitchen import AnItalianInMyKitchen
 from .archanaskitchen import ArchanasKitchen
@@ -740,6 +741,7 @@ SCRAPERS = {
     AmeesSavoryDish.host(): AmeesSavoryDish,
     AmericasTestKitchen.host(): AmericasTestKitchen,
     AmysNuritionKitchen.host(): AmysNuritionKitchen,
+    AndrewZimmern.host(): AndrewZimmern,
     AndyCooks.host(): AndyCooks,
     AnItalianInMyKitchen.host(): AnItalianInMyKitchen,
     ArchanasKitchen.host(): ArchanasKitchen,
