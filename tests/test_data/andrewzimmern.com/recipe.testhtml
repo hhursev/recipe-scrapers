@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <title>Weeknight Carrot Salad - Andrew Zimmern</title>
+    <link rel="canonical" href="https://andrewzimmern.com/recipes/example-carrot-salad/">
+    <meta property="og:site_name" content="Andrew Zimmern">
+    <meta property="og:image" content="https://andrewzimmern.com/wp-content/uploads/example-carrot-salad.jpg">
+  </head>
+  <body>
+    <main>
+      <h1>A simple side dish</h1>
+      <div class="ingredients">
+        <h2>Weeknight Carrot Salad</h2>
+        <div class="recipe_meta"><p>Servings: 4</p><p>Total: 1 hour 10 minutes</p></div>
+        <h3>Ingredients</h3>
+        <div class="ingredients_list"><ul><li>4 carrots</li><li>1 tablespoon lemon juice</li></ul></div>
+      </div>
+      <div class="preparation">
+        <h3>Instructions</h3>
+        <p>Slice the carrots.</p>
+        <p>Toss with lemon juice and chill.</p>
+        <p><strong>Tips:</strong></p>
+        <p>Serve with a light lunch.</p>
+      </div>
+    </main>
+  </body>
+</html>
