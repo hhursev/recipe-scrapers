@@ -9,11 +9,16 @@ class FoodAndWine(AbstractScraper):
 
     def yields(self):
         yield_label = self.soup.find(
-            "div", {"class": "mntl-recipe-details__label"}, string="Yield:"
+            "div",
+            {"class": ["mntl-recipe-details__label", "mm-recipes-details__label"]},
+            string="Yield:",
         )
         if yield_label:
             yield_value = yield_label.find_next(
-                name="div", attrs={"class": "mntl-recipe-details__value"}
+                name="div",
+                attrs={
+                    "class": ["mntl-recipe-details__value", "mm-recipes-details__value"]
+                },
             )
             if yield_value:
                 return get_yields(normalize_string(yield_value.text))
