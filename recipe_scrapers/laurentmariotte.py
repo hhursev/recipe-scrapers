@@ -31,9 +31,7 @@ class LaurentMariotte(AbstractScraper):
         if heading is None:
             raise ElementNotFoundInHtml("h2.entry_title")
         # the heading starts with the publication date, e.g. "07 Sep"
-        return normalize_string(
-            "".join(heading.find_all(string=True, recursive=False))
-        )
+        return normalize_string("".join(heading.find_all(string=True, recursive=False)))
 
     def image(self):
         return self.opengraph.image()
