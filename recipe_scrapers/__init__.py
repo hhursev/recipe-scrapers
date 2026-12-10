@@ -370,6 +370,7 @@ from .lacucinaitaliana import LaCucinaItaliana
 from .lanascooking import LanasCooking
 from .latelierderoxane import LAtelierDeRoxane
 from .laurenslatest import LaurensLatest
+from .laurentmariotte import LaurentMariotte
 from .lazycatkitchen import LazyCatKitchen
 from .lecker import Lecker
 from .leckerschmecker import LeckerSchmecker
@@ -1135,6 +1136,7 @@ SCRAPERS = {
     LanasCooking.host(): LanasCooking,
     LAtelierDeRoxane.host(): LAtelierDeRoxane,
     LaurensLatest.host(): LaurensLatest,
+    LaurentMariotte.host(): LaurentMariotte,
     LazyCatKitchen.host(): LazyCatKitchen,
     Lecker.host(): Lecker,
     LeckerSchmecker.host(): LeckerSchmecker,

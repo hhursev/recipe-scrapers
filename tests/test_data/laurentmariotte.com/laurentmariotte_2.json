@@ -1,0 +1,49 @@
+{
+  "author": "Laurent Mariotte",
+  "canonical_url": "https://www.laurentmariotte.com/ma-recette-de-crumble-de-poires-a-la-cardamome/",
+  "site_name": "Laurent Mariotte",
+  "host": "laurentmariotte.com",
+  "language": "fr-FR",
+  "title": "Ma recette de crumble de poires à la cardamome",
+  "ingredients": [
+    "4 poires mûres à point",
+    "½ cuil. à café de cardamome en poudre",
+    "80 g de gros flocons d’avoine",
+    "80 g de poudre d’amande",
+    "80 g de beurre",
+    "60 g de sucre de canne",
+    "½ cuil. à café de cardamome en poudre"
+  ],
+  "ingredient_groups": [
+    {
+      "ingredients": [
+        "4 poires mûres à point",
+        "½ cuil. à café de cardamome en poudre"
+      ],
+      "purpose": null
+    },
+    {
+      "ingredients": [
+        "80 g de gros flocons d’avoine",
+        "80 g de poudre d’amande",
+        "80 g de beurre",
+        "60 g de sucre de canne",
+        "½ cuil. à café de cardamome en poudre"
+      ],
+      "purpose": "Pour la pâte à crumble"
+    }
+  ],
+  "instructions_list": [
+    "Préchauffez le four à 180 °C (th. 6) en chaleur tournante.",
+    "Dans un saladier, mélangez du bout des doigts le beurre coupé en dés avec la poudre d’amande, le sucre de canne et les flocons d’avoine jusqu’à obtenir une pâte sableuse.",
+    "Épluchez les poires et coupez-les en petits cubes. Mélangez-les avec ½ cuil. à café de cardamome puis répartissez-les dans un plat à gratin.",
+    "Répartissez le crumble sur les poires.",
+    "Enfournez pour 30 minutes, jusqu’à ce que le crumble soit bien doré et les poires fondantes.",
+    "Servez tiède."
+  ],
+  "yields": "4 servings",
+  "total_time": 45,
+  "cook_time": 30,
+  "prep_time": 15,
+  "image": "https://www.laurentmariotte.com/wp-content/uploads/2026/11/crumble-de-poires-a-la-cardamome.jpeg"
+}
