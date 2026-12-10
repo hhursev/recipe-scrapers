@@ -66,6 +66,29 @@ PROPERTY_VALUE_INGREDIENTS_SCHEMA = """
 }
 """
 
+OBJECT_INGREDIENTS_SCHEMA = """
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": "Object Ingredients Recipe",
+  "recipeIngredient": {
+    "1": "<p>250 g of flour</p>",
+    "2": "<p>4 eggs</p>"
+  },
+  "recipeInstructions": "Mix and bake."
+}
+"""
+
+SINGLE_PROPERTY_VALUE_INGREDIENT_SCHEMA = """
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": "Single PropertyValue Recipe",
+  "recipeIngredient": { "@type": "PropertyValue", "value": 1, "name": "egg" },
+  "recipeInstructions": "Boil."
+}
+"""
+
 HOWTO_SECTION_DICT_ITEM_LIST_ELEMENT_SCHEMA = """
 {
   "@context": "https://schema.org",
@@ -240,6 +263,18 @@ class TestSchemaOrg(unittest.TestCase):
         self.assertIn("1 egg", ingredients)
         self.assertIn("3/4 G21 sugar", ingredients)
         self.assertIn("1/2 cup flour", ingredients)
+
+    def test_object_ingredients(self):
+        page_data = JSONLD_PAGE_TEMPLATE.format(jsonld=OBJECT_INGREDIENTS_SCHEMA)
+        parser = SchemaOrg(page_data)
+        self.assertEqual(["250 g of flour", "4 eggs"], parser.ingredients())
+
+    def test_single_property_value_ingredient(self):
+        page_data = JSONLD_PAGE_TEMPLATE.format(
+            jsonld=SINGLE_PROPERTY_VALUE_INGREDIENT_SCHEMA
+        )
+        parser = SchemaOrg(page_data)
+        self.assertEqual(["1 egg"], parser.ingredients())
 
     def test_howto_section_with_dict_item_list_element(self):
         page_data = JSONLD_PAGE_TEMPLATE.format(
