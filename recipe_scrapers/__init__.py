@@ -107,6 +107,7 @@ from .biggerbolderbaking import BiggerBolderBaking
 from .bigoven import BigOven
 from .billa import Billa
 from .billyparisi import BillyParisi
+from .bingingwithbabish import BingingWithBabish
 from .bitsofcarey import BitsOfCarey
 from .blessthismessplease import BlessThisMessPlease
 from .blogghetti import Blogghetti
@@ -776,6 +777,8 @@ SCRAPERS = {
     BigOven.host(): BigOven,
     Billa.host(): Billa,
     BillyParisi.host(): BillyParisi,
+    BingingWithBabish.host(): BingingWithBabish,
+    BingingWithBabish.host(domain="bingingwithbabish.com"): BingingWithBabish,
     BitsOfCarey.host(): BitsOfCarey,
     BlessThisMessPlease.host(): BlessThisMessPlease,
     Blogghetti.host(): Blogghetti,
