@@ -27,7 +27,7 @@ FRACTIONS = {
 
 TIME_REGEX = re.compile(
     r"(?:\D*(?P<days>\d+)\s*(?:days|D))?"
-    r"(?:\D*(?P<hours>[\d.\s/?¼½¾⅓⅔⅕⅖⅗]+)\s*(?:hours|hrs|hr|h|óra|:))?"
+    r"(?:\D*(?P<hours>[\d¼½¾⅓⅔⅕⅖⅗][\d.\s/?¼½¾⅓⅔⅕⅖⅗]*)\s*(?:hours|hrs|hr|h|óra|:))?"
     r"(?:\D*(?P<minutes>\d+)\s*(?:minutes|mins|min|m|perc|$))?"
     r"(?:\D*(?P<seconds>\d+)\s*(?:seconds|secs|sec|s))?",
     re.IGNORECASE,

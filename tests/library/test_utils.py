@@ -40,6 +40,9 @@ class TestUtils(unittest.TestCase):
         ("15 to 20 minutes", 20),
         ("Pá-Pum", None),
         ("PT0M", None),
+        ("½ hour", 30),
+        ("¾ hr", 45),
+        ("Total time : 5 minutes", 5),
     ]
 
     def test_minutes_fixtures(self):
