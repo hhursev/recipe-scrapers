@@ -195,55 +195,5 @@ class _TemplateReplacer:
         return code
 
 
-class _InitRegistrar:
-    def __init__(self, class_name, code):
-        self.class_name = class_name
-        self.module = class_name.lower()
-        self.code = code
-        self.stage = "import"
-        self.repls = []
-        self.lines = [0] + [i + 1 for i, c in enumerate(code) if c == "\n"]
-
-    def step(self, node):
-        if self.stage == "import":
-            return self._handle_import(node)
-        if self.stage == "init":
-            return self._handle_init(node)
-        return False
-
-    def _handle_import(self, node):
-        if isinstance(node, ast.ImportFrom) and node.level > 0:
-            pos = self.lines[node.lineno - 1] + node.end_col_offset
-            text = f"\nfrom .{self.module} import {self.class_name}"
-            self._add(pos, 0, text)
-            self.stage = "init"
-        return True
-
-    def _handle_init(self, node):
-        if isinstance(node, ast.Assign):
-            if any(getattr(t, "id", None) == "SCRAPERS" for t in node.targets):
-                if isinstance(node.value, ast.Dict):
-                    key = next(
-                        (k for k in node.value.keys if isinstance(k, ast.Call)), None
-                    )
-                    if key:
-                        pos = self.lines[key.lineno - 1] + key.end_col_offset
-                        entry = f"\n    {self.class_name}.host(): {self.class_name},"
-                        self._add(pos, 0, entry)
-                        return False
-        return True
-
-    def _add(self, start, length, text):
-        self.repls.append((start, length, text))
-
-    def result(self):
-        code, delta = self.code, 0
-        for start, length, text in sorted(self.repls, key=lambda x: x[0]):
-            s = start + delta
-            code = code[:s] + text + code[s + length :]
-            delta += len(text) - length
-        return code
-
-
 if __name__ == "__main__":
     main()
