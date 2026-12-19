@@ -1,8 +1,5 @@
 # In Depth Guide: HTML Scraping
 
-!!! warning "Under Construction"
-    This section is being updated. Some information may be outdated or inaccurate.
-
 The preferred method of scraping recipe information from a web page is to use the schema.org
 Recipe data. This is a machine readable, structured format intended to provide a standardised
 method of extracting information. However, whilst most recipe websites use the schema.org Recipe
@@ -41,7 +38,7 @@ or total time.
 self.soup.find("h1") # Returns the first h1 element
 
 # To find an element with particular class (note the underscore at the end of class_)
-self.soup.find(class_"total-time") # Returns the first element with total-time class.
+self.soup.find(class_="total-time") # Returns the first element with total-time class.
 
 # To find an element with a particular ID
 self.soup.find(id="total-time")
