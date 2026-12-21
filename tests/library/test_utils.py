@@ -38,6 +38,11 @@ class TestUtils(unittest.TestCase):
         ("1 2/3 hours", 100),
         ("15 - 20 minutes", 20),
         ("15 to 20 minutes", 20),
+        ("15\u201320 minutes", 20),
+        ("15 \u2013 20 minutes", 20),
+        ("15\u201420 mins", 20),
+        ("15\u221220 minutes", 20),
+        ("1 hr\u20131 hr 30 mins", 90),
         ("Pá-Pum", None),
         ("PT0M", None),
     ]
@@ -171,6 +176,17 @@ class TestUtils(unittest.TestCase):
 
     def test_get_yields(self):
         self.assertEqual("5 servings", get_yields("5"))
+
+    def test_get_yields_range_takes_upper_bound(self):
+        # Same upper-bound rule for every dash style a site may use
+        for text in (
+            "4-6 servings",
+            "4\u20136 servings",
+            "4 \u2013 6 servings",
+            "Serves 4\u22126",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual("6 servings", get_yields(text))
 
     def test_get_yields_dozen_with_item_unit(self):
         self.assertEqual("4 dozen", get_yields("4 dozen cookies"))
