@@ -72,6 +72,16 @@ DEFAULT_GROUPINGS: list[tuple[str, list[str], list[str]]] = [
             ".tasty-recipes-ingredients ul li",
         ],
     ),
+    (
+        "dotdash",
+        [".mm-recipes-structured-ingredients__list-heading"],
+        [".mm-recipes-structured-ingredients__list-item"],
+    ),
+    (
+        "mediavine",
+        [".mv-create-ingredients h4"],
+        [".mv-create-ingredients li"],
+    ),
 ]
 
 
