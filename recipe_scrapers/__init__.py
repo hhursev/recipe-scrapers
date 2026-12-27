@@ -317,6 +317,7 @@ from .indianhealthyrecipes import IndianHealthyRecipes
 from .ingoodflavor import InGoodFlavor
 from .innit import Innit
 from .insanelygoodrecipes import InsanelyGoodRecipes
+from .instantpotnl import InstantPotNL
 from .inspiralized import Inspiralized
 from .inspiredtaste import InspiredTaste
 from .iowagirleats import IowaGirlEats
@@ -1086,6 +1087,7 @@ SCRAPERS = {
     InGoodFlavor.host(): InGoodFlavor,
     Innit.host(): Innit,
     InsanelyGoodRecipes.host(): InsanelyGoodRecipes,
+    InstantPotNL.host(): InstantPotNL,
     Inspiralized.host(): Inspiralized,
     InspiredTaste.host(): InspiredTaste,
     IowaGirlEats.host(): IowaGirlEats,
