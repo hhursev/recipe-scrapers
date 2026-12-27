@@ -336,3 +336,15 @@ class TestSchemaOrg(unittest.TestCase):
             ["Vegetarian Diet", "Vegan", "Mediterranean"],
             parser.dietary_restrictions(),
         )
+
+    def test_nutrients_with_non_dict_nutrition(self):
+        for nutrition in ("[]", "null", '"250 calories"'):
+            with self.subTest(nutrition=nutrition):
+                jsonld = SIMPLE_SCHEMA.replace(
+                    '"name": "Test Recipe",',
+                    '"name": "Test Recipe", "nutrition": %s,' % nutrition,
+                )
+                page_data = JSONLD_PAGE_TEMPLATE.format(jsonld=jsonld)
+                parser = SchemaOrg(page_data)
+
+                self.assertEqual({}, parser.nutrients())

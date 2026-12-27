@@ -254,6 +254,8 @@ class SchemaOrg:
 
     def nutrients(self):
         nutrients = self.data.get("nutrition", {})
+        if not isinstance(nutrients, dict):
+            return {}
         cleaned_nutrients = {}
 
         for key, val in nutrients.items():
