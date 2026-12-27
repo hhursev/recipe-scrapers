@@ -1,10 +1,34 @@
 import re
+from urllib.parse import urljoin
 
 from ._abstract import AbstractScraper
 from ._utils import get_minutes
 
 
 class HelloFresh(AbstractScraper):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # HelloFresh publishes the photos alongside the steps in the page but
+        # often omits them from the corresponding HowToStep objects.
+        steps = self.schema.data.get("recipeInstructions")
+        if not isinstance(steps, list) or not steps:
+            return
+
+        blocks = self.soup.select('[data-test-id="instruction-step"]')
+        if len(blocks) != len(steps):
+            return
+
+        for step, block in zip(steps, blocks, strict=True):
+            if not isinstance(step, dict) or step.get("@type") != "HowToStep":
+                continue
+            image = block.find("img", src=True)
+            if not step.get("image") and image and image["src"]:
+                try:
+                    step["image"] = urljoin(self.url, image["src"])
+                except ValueError:
+                    continue
+
     @classmethod
     def host(cls, domain="com"):
         return f"hellofresh.{domain}"
