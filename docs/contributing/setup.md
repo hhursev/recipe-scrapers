@@ -10,8 +10,8 @@ Follow these steps to set up your environment for development.
 
 
 !!! warning "Python Version Requirement"
-    We recommend using Python 3.14 for development work related to `recipe-scrapers`.
-    The project supports Python 3.11 and above.
+    The project supports Python 3.11.5 and above.
+    CI currently tests Python 3.11 through 3.15. Python 3.14 is used for linting.
 
 
 We welcome various types of code contributions to `recipe-scrapers`, including:
@@ -52,22 +52,35 @@ git remote add upstream https://github.com/hhursev/recipe-scrapers.git
 Development uses [uv](https://docs.astral.sh/uv/) to manage Python environments and dependencies.
 Install it using the [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
 
-```sh
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
+=== "macOS / Linux"
+    ```sh
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
+
+=== "Windows"
+    ```powershell
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+    ```
 
 !!! tip "Virtual Environment"
     `uv sync` creates and manages the project virtual environment in `.venv`; no manual activation is required.
 
 ## Install Dependencies
 
-Install the required development dependencies using `uv`
+Install the required development dependencies using `uv`:
 
 ```sh
 uv sync --all-extras
 ```
 
-Our pyproject.toml file lists the installed dependencies and their purposes.
+This installs the package together with the optional extras listed in `pyproject.toml`:
+
+- `online`: `requests`, used by `generate.py` and `scripts/update_test.py` to download recipe pages
+- `tests`: unittest helpers and coverage tools
+- `docs`: MkDocs and related documentation packages
+- `linters`: pre-commit, Black, and Flake8
+
+Our `pyproject.toml` file lists the installed dependencies and their purposes.
 
 
 ## Development Workflow
@@ -93,12 +106,25 @@ git push origin your-branch-name
 
 ### Pre-commit Hooks
 
-The project uses pre-commit hooks to ensure code quality and consistency. These hooks run
-automatically when you commit changes, handling tasks like:
+The project uses pre-commit hooks to ensure code quality and consistency. Install the hooks once
+after cloning:
 
-- Code formatting (black, isort)
-- Linting (flake8)
-- Other code quality checks
+```sh
+uv run --extra linters pre-commit install
+```
+
+After that, the hooks run when you commit changes. You can also run them against the whole tree:
+
+```sh
+uv run --extra linters pre-commit run --all-files
+```
+
+The hooks currently cover:
+
+- YAML and JSON formatting checks
+- `uv.lock` consistency
+- Code formatting with Black
+- Linting with Flake8
 
 
 ## Syncing Your Fork
@@ -115,7 +141,7 @@ Then create a Pull Request back to the [main repository](https://github.com/hhur
 from your fork.
 
 
-If you have troubles check out [Submitting A  Pull Request Section](#submitting-a-pull-request).
+If you have troubles check out [Submitting a Pull Request](#submitting-a-pull-request).
 
 
 ## Submitting a Pull Request
@@ -123,7 +149,7 @@ If you have troubles check out [Submitting A  Pull Request Section](#submitting-
 1. Navigate to your fork on GitHub.
 2. Click the "New pull request" button.
 3. Ensure the base fork is the original repository and the base branch is `main`.
-4. Fill out the pull request template and submit.
+4. Describe the change and submit the pull request.
 
 
 ## Thank you for contributing!
@@ -142,6 +168,11 @@ uv run --extra tests python -m unittest_parallel --level test
 uv run --extra tests python -m unittest_parallel --level test --coverage-branch --coverage-rcfile pyproject.toml
 # coverage (sequential fallback)
 uv run --extra tests coverage run -m unittest && uv run --extra tests coverage report
+```
+
+    To run the fixtures for one site, match the host directory name:
+```sh
+    uv run --extra tests python -m unittest -k bbcgoodfood.com -v
 ```
 
 2. Community members and core contributors will review your code. They may:
