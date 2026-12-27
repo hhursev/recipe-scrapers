@@ -1,0 +1,46 @@
+{
+  "author": "Laurent Mariotte",
+  "canonical_url": "https://www.laurentmariotte.com/ma-recette-de-tatin-de-potimarron-2/",
+  "site_name": "Laurent Mariotte",
+  "host": "laurentmariotte.com",
+  "language": "fr-FR",
+  "title": "Ma recette de tatin de potimarron",
+  "ingredients": [
+    "1 potimarron",
+    "2 oignons rouges",
+    "100 g de sucre blond de canne",
+    "10 cl de vinaigre de cidre",
+    "100 g de beurre 1/2 sel",
+    "1 pâte feuilletée"
+  ],
+  "ingredient_groups": [
+    {
+      "ingredients": [
+        "1 potimarron",
+        "2 oignons rouges",
+        "100 g de sucre blond de canne",
+        "10 cl de vinaigre de cidre",
+        "100 g de beurre 1/2 sel",
+        "1 pâte feuilletée"
+      ],
+      "purpose": null
+    }
+  ],
+  "notes": [
+    "Astuce : pour une belle rosace, coupez les extrémités des tranches de potimarron (gardez-les pour une soupe)."
+  ],
+  "instructions_list": [
+    "Émincez les oignons, puis faites-les revenir 5 minutes dans un peu de beurre.",
+    "Préchauffez le four à 170 °C.",
+    "Lavez, videz et coupez le potimarron en quartiers ( 12 à 16 tranches).",
+    "Dans une casserole, démarrez un caramel avec le sucre et un peu d’eau puis déglacez avec le vinaigre de cidre. Laissez réduire de moitié et ajoutez le reste du beurre.",
+    "Versez le caramel dans un moule, disposez les tranches de potimarron en rosace, puis les oignons. Couvrez avec la pâte feuilletée en rentrant les bords et en faisant un petit trou au centre.",
+    "Enfournez 45 minutes.",
+    "Laissez tiédir avant de démouler et servez."
+  ],
+  "yields": "6 servings",
+  "total_time": 60,
+  "cook_time": 50,
+  "prep_time": 10,
+  "image": "http://www.laurentmariotte.com/wp-content/uploads/2025/10/tatin-de-potimarron.jpg"
+}
