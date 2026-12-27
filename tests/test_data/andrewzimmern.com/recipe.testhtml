@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Reduced from the source recipe page to the markup this test uses. -->
+<html lang="en-US">
+ <head>
+  <link href="https://andrewzimmern.com/recipes/baltimore-style-crab-cakes/" rel="canonical"/>
+  <meta content="Andrew Zimmern" property="og:site_name"/>
+  <meta content="https://andrewzimmern.com/wp-content/uploads/Andrew-Zimmerns-Crab-Cakes-scaled.jpg" property="og:image"/>
+ </head>
+ <body>
+  <div class="ingredients">
+   <h2>
+    Baltimore-Style Crab Cakes
+   </h2>
+   <div class="small">
+    <div class="recipe_meta">
+     <p>
+      Servings: 4
+     </p>
+     <p>
+      Total: 1 hour 25 minutes
+     </p>
+    </div>
+   </div>
+   <hr/>
+   <h3>
+    Ingredients
+   </h3>
+   <div class="ingredients_list">
+    <ul>
+     <li>
+      1/2 cup mayonnaise
+     </li>
+     <li>
+      1 large egg, beaten
+     </li>
+     <li>
+      1 tablespoon Dijon mustard
+     </li>
+    </ul>
+   </div>
+  </div>
+  <div class="preparation bgcolor white tinted">
+   <h3>
+    Instructions
+   </h3>
+   <p>
+    In a small bowl, whisk the mayonnaise with the egg, mustard, Worcestershire sauce and hot sauce until smooth.
+   </p>
+   <p>
+    Cover and refrigerate for at least 1 hour.
+   </p>
+   <div id="endnotes">
+    Make-ahead notes.
+   </div>
+  </div>
+ </body>
+</html>
