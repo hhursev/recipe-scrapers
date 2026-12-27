@@ -9,7 +9,7 @@ class KFoods(AbstractScraper):
 
     def language(self):
         # HTML meta lang attribute is in place, but does not reliably describe the recipe language
-        raise FieldNotProvidedByWebsiteException()
+        raise FieldNotProvidedByWebsiteException(return_value=None)
 
     def ingredients(self):
         schema_ingredient_data = self.schema.data.get("recipeIngredient")

@@ -8,7 +8,7 @@ class Gourmandize(AbstractScraper):
         return "gourmandize.com"
 
     def yields(self):
-        raise FieldNotProvidedByWebsiteException("Yields not provided by website")
+        raise FieldNotProvidedByWebsiteException(return_value=None)
 
     def title(self):
         return self.soup.find("meta", property="og:title")["content"]
