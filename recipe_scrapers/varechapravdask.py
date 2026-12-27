@@ -10,10 +10,10 @@ class VarechaPravdaSK(AbstractScraper):
 
     def _format_ingredient(self, element):
         ingredient_name = normalize_string(
-            element.find("td", class_="recipe-ingredients__ingredient").text
+            element.find("span", class_="rc-surovina__nazov").text
         )
         ingredient_amount = normalize_string(
-            element.find("td", class_="recipe-ingredients__amount").text
+            element.find("span", class_="rc-surovina__mnozstvo").text
         )
 
         if ingredient_amount:
@@ -22,14 +22,14 @@ class VarechaPravdaSK(AbstractScraper):
 
     def ingredients(self):
         return [
-            self._format_ingredient(row)
-            for row in self.soup.select("div.suroviny table tr.recipe-ingredients__row")
+            self._format_ingredient(item)
+            for item in self.soup.select(".rc-suroviny .rc-surovina")
         ]
 
     def ingredient_groups(self):
         return group_ingredients(
             self.ingredients(),
             self.soup,
-            ".recipe-ingredients__group",
-            ".recipe-ingredients__row",
+            ".rc-suroviny .rc-suroviny__nadpis",
+            ".rc-suroviny .rc-surovina",
         )
