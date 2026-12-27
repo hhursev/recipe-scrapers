@@ -161,3 +161,55 @@ class TestGroupIngredients(unittest.TestCase):
         self.assertEqual(sorted(ingredients_list), sorted(flattened))
         ragu_group = next(g for g in groups if g.purpose == "Ragu")
         self.assertEqual(["1 1/2 cups red wine"], ragu_group.ingredients)
+
+    def test_dotdash_groups_are_detected(self):
+        html = """
+        <div class="mm-recipes-structured-ingredients">
+          <ul class="mm-recipes-structured-ingredients__list">
+            <li class="mm-recipes-structured-ingredients__list-item">1 cup water</li>
+          </ul>
+          <p class="mm-recipes-structured-ingredients__list-heading">For the frosting</p>
+          <ul class="mm-recipes-structured-ingredients__list">
+            <li class="mm-recipes-structured-ingredients__list-item">8 ounces cream cheese</li>
+            <li class="mm-recipes-structured-ingredients__list-item">2 cups powdered sugar</li>
+          </ul>
+        </div>
+        """
+        groups = group_ingredients(
+            ["1 cup water", "8 ounces cream cheese", "2 cups powdered sugar"],
+            BeautifulSoup(html, "html.parser"),
+        )
+
+        self.assertEqual(
+            [
+                (None, ["1 cup water"]),
+                (
+                    "For the frosting",
+                    ["8 ounces cream cheese", "2 cups powdered sugar"],
+                ),
+            ],
+            [(group.purpose, group.ingredients) for group in groups],
+        )
+
+    def test_mediavine_groups_are_detected(self):
+        html = """
+        <div class="mv-create-ingredients">
+          <h3 class="mv-create-ingredients-title">Ingredients</h3>
+          <h4>Dough</h4>
+          <ul><li>2 cups flour</li><li>1 cup water</li></ul>
+          <h4>Topping</h4>
+          <ul><li>1 tablespoon sugar</li></ul>
+        </div>
+        """
+        groups = group_ingredients(
+            ["2 cups flour", "1 cup water", "1 tablespoon sugar"],
+            BeautifulSoup(html, "html.parser"),
+        )
+
+        self.assertEqual(
+            [
+                ("Dough", ["2 cups flour", "1 cup water"]),
+                ("Topping", ["1 tablespoon sugar"]),
+            ],
+            [(group.purpose, group.ingredients) for group in groups],
+        )
