@@ -1,4 +1,5 @@
 from ._abstract import AbstractScraper
+from ._exceptions import FieldNotProvidedByWebsiteException
 from ._grouping_utils import IngredientGroup, group_ingredients
 
 
@@ -11,30 +12,17 @@ class SallysBlog(AbstractScraper):
         ingredients = []
         groupings = self.soup.find_all(
             "div",
-            {
-                "class": "shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list"
-            },
+            {"class": "recipe-ingredient-section"},
         )
         for grouping in groupings:
-            ingredient_items = grouping.find_all(
-                "div",
-                {
-                    "class": "shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__ingredient"
-                },
-                recursive=False,
-            )
-            for ingredient in ingredient_items:
+            for ingredient in grouping.find_all("li"):
                 quantity = ingredient.find(
                     "span",
-                    {
-                        "class": "shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__ingredient__quantity"
-                    },
+                    {"class": "font-bold text-right"},
                 )
                 title = ingredient.find(
                     "span",
-                    {
-                        "class": "shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__ingredient__title"
-                    },
+                    {"class": "font-normal"},
                 )
                 ingredients.append(f"{quantity.text} {title.text}")
 
@@ -47,11 +35,22 @@ class SallysBlog(AbstractScraper):
         groups = group_ingredients(
             self.ingredients(),
             self.soup,
-            ".shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__title",
-            ".shop-studio-recipes-recipe-detail-tabs-description-ingredients__content__ingredient-list__ingredient",
+            ".recipe-ingredient-section h3",
+            ".recipe-ingredient-section li",
         )
 
         if len(groups) > 1:
             return groups
         else:
             return [IngredientGroup(ingredients=self.ingredients(), purpose=None)]
+
+    def description(self):
+        match = self.soup.find(
+            "div",
+            {"class": "excerpt-text"},
+        )
+        return match.text
+
+    def keywords(self):
+        # site has no support for recipe keywords
+        raise FieldNotProvidedByWebsiteException(return_value=None)
