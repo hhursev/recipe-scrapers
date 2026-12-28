@@ -91,7 +91,7 @@ include = ["recipe_scrapers", "recipe_scrapers.*"]
 exclude = ["tests", "tests.*"]
 
 [tool.setuptools.dynamic]
-readme = {file = "README.rst"}
+readme = {file = "README.md", content-type = "text/markdown"}
 version = {attr = "recipe_scrapers.__version__.__version__"}
 
 [tool.setuptools.package-data]
