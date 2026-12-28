@@ -48,3 +48,13 @@ class SallysBlog(AbstractScraper):
             return groups
         else:
             return [IngredientGroup(ingredients=self.ingredients(), purpose=None)]
+
+    def description(self):
+        match = self.soup.find(
+            "div",
+            {
+                "class": "excerpt-text"
+            },
+        )
+        return match.text
+
