@@ -39,7 +39,12 @@ SERVE_REGEX_ITEMS = re.compile(
     flags=re.I | re.X,
 )
 
-SERVE_REGEX_TO = re.compile(r"\d+(\s+to\s+|-)\d+", flags=re.I | re.X)
+# Hyphen, the Unicode dashes (U+2010-U+2015) and the minus sign (U+2212); sites
+# often write ranges as "12\u201315 minutes" with an en dash
+RANGE_DASH_CLASS = "[-\u2010-\u2015\u2212]"
+SERVE_REGEX_TO = re.compile(
+    rf"\d+(\s+to\s+|\s*{RANGE_DASH_CLASS}\s*)\d+", flags=re.I | re.X
+)
 
 RECIPE_YIELD_TYPES = (
     ("appetizer", "appetizers"),
@@ -214,8 +219,10 @@ def get_minutes(element):
     time_text = element
 
     # attempt iso8601 duration parsing
-    if "-" in time_text:  # sometimes formats are like this: '12-15 minutes'
-        _min, _, time_text = time_text.partition("-")
+    # sometimes formats are like this: '12-15 minutes' (or with an en dash)
+    range_dash = re.search(RANGE_DASH_CLASS, time_text)
+    if range_dash:
+        time_text = time_text[range_dash.end() :]
     if " to " in time_text:  # sometimes formats are like this: '12 to 15 minutes'
         _min, _to, time_text = time_text.partition(" to ")
 
