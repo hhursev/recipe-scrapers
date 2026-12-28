@@ -11,23 +11,17 @@ class SallysBlog(AbstractScraper):
         ingredients = []
         groupings = self.soup.find_all(
             "div",
-            {
-                "class": "recipe-ingredient-section"
-            },
+            {"class": "recipe-ingredient-section"},
         )
         for grouping in groupings:
             for ingredient in grouping.find_all("li"):
                 quantity = ingredient.find(
                     "span",
-                    {
-                        "class": "font-bold text-right"
-                    },
+                    {"class": "font-bold text-right"},
                 )
                 title = ingredient.find(
                     "span",
-                    {
-                        "class": "font-normal"
-                    },
+                    {"class": "font-normal"},
                 )
                 ingredients.append(f"{quantity.text} {title.text}")
 
@@ -52,9 +46,6 @@ class SallysBlog(AbstractScraper):
     def description(self):
         match = self.soup.find(
             "div",
-            {
-                "class": "excerpt-text"
-            },
+            {"class": "excerpt-text"},
         )
         return match.text
-
