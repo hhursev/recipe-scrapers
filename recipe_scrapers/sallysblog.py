@@ -1,4 +1,5 @@
 from ._abstract import AbstractScraper
+from ._exceptions import FieldNotProvidedByWebsiteException
 from ._grouping_utils import IngredientGroup, group_ingredients
 
 
@@ -49,3 +50,7 @@ class SallysBlog(AbstractScraper):
             {"class": "excerpt-text"},
         )
         return match.text
+
+    def keywords(self):
+        # site has no support for recipe keywords
+        raise FieldNotProvidedByWebsiteException(return_value=None)
