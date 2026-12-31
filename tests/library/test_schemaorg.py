@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from recipe_scrapers._factory import SchemaScraperFactory
@@ -268,6 +269,22 @@ class TestSchemaOrg(unittest.TestCase):
         page_data = JSONLD_PAGE_TEMPLATE.format(jsonld=OBJECT_INGREDIENTS_SCHEMA)
         parser = SchemaOrg(page_data)
         self.assertEqual(["250 g of flour", "4 eggs"], parser.ingredients())
+
+    def test_mixed_ingredient_lists(self):
+        eggs = {"@type": "PropertyValue", "value": 2, "name": "eggs"}
+        for ingredients in (
+            [["milk", "salt"], eggs, "flour"],
+            ["milk", ["salt", eggs], "flour"],
+            [["milk", "salt"], None, [eggs, "flour"]],
+        ):
+            with self.subTest(ingredients=ingredients):
+                recipe = json.loads(SIMPLE_SCHEMA)
+                recipe["recipeIngredient"] = ingredients
+                page_data = JSONLD_PAGE_TEMPLATE.format(jsonld=json.dumps(recipe))
+                self.assertEqual(
+                    ["milk", "salt", "2 eggs", "flour"],
+                    SchemaOrg(page_data).ingredients(),
+                )
 
     def test_single_property_value_ingredient(self):
         page_data = JSONLD_PAGE_TEMPLATE.format(

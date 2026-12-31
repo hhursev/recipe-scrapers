@@ -244,11 +244,13 @@ class SchemaOrg:
                 # some sites serialize the list as an object: {"1": "...", "2": "..."}
                 ingredients = list(ingredients.values())
 
-        if ingredients and isinstance(ingredients[0], list):
-            ingredients = list(chain(*ingredients))  # flatten
-
-        if ingredients and isinstance(ingredients, str):
+        if isinstance(ingredients, str):
             ingredients = [ingredients]
+        elif isinstance(ingredients, list):
+            # Only flatten lists: strings and PropertyValue objects are single ingredients.
+            ingredients = chain.from_iterable(
+                item if isinstance(item, list) else (item,) for item in ingredients
+            )
 
         result = []
         for ingredient in ingredients:
