@@ -460,6 +460,7 @@ from .number2pencil import Number2Pencil
 from .nutritionbynathalie import NutritionByNathalie
 from .nutritionfacts import NutritionFacts
 from .nytimes import NYTimes
+from .odacom import OdaCom
 from .ohsheglows import OhSheGlows
 from .ohsweetbasil import OhSweetBasil
 from .okokorecepten import OkokoRecepten
@@ -1231,6 +1232,7 @@ SCRAPERS = {
     NutritionByNathalie.host(): NutritionByNathalie,
     NutritionFacts.host(): NutritionFacts,
     NYTimes.host(): NYTimes,
+    OdaCom.host(): OdaCom,
     OhSheGlows.host(): OhSheGlows,
     OhSweetBasil.host(): OhSweetBasil,
     OkokoRecepten.host(): OkokoRecepten,
